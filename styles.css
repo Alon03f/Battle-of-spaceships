@@ -1,0 +1,266 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+canvas {
+    display: block;
+    background: linear-gradient(135deg, #0a0e27 0%, #16213e 50%, #0f3460 100%);
+    cursor: crosshair;
+    touch-action: none;
+}
+
+#gameContainer {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.ui-panel {
+    position: absolute;
+    color: #00ff88;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    font-family: 'Courier New', monospace;
+}
+
+#stats {
+    top: 20px;
+    left: 20px;
+    font-size: clamp(12px, 2vw, 24px);
+    line-height: 1.8;
+}
+
+#score {
+    font-size: clamp(14px, 3vw, 32px);
+    color: #ffaa00;
+    text-shadow: 0 0 15px rgba(255, 170, 0, 0.7);
+}
+
+#waveInfo {
+    top: 20px;
+    right: 20px;
+    text-align: right;
+    font-size: clamp(12px, 2vw, 20px);
+}
+
+#healthBar {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 300px;
+    height: 30px;
+    border: 2px solid #00ff88;
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+#healthFill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff3366, #ffaa00, #00ff88);
+    width: 100%;
+    transition: width 0.1s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.7);
+}
+
+#healthText {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-size: clamp(10px, 1.5vw, 14px);
+    color: #fff;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+    z-index: 1;
+}
+
+#powerUps {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    max-width: 90vw;
+}
+
+.powerup-indicator {
+    width: 50px;
+    height: 50px;
+    border: 2px solid;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    text-align: center;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+    font-weight: bold;
+}
+
+.powerup-indicator.active {
+    box-shadow: 0 0 15px;
+    animation: pulse 0.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+#controls {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    text-align: right;
+    font-size: clamp(11px, 1.5vw, 16px);
+    color: #888;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+    pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+    .powerup-indicator {
+        width: 40px;
+        height: 40px;
+        font-size: 10px;
+    }
+
+    #healthBar {
+        top: 10px;
+        max-width: 80vw;
+    }
+}
+
+#gameOverScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+#gameOverContent {
+    text-align: center;
+    color: #00ff88;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 20px rgba(0, 255, 136, 0.7);
+}
+
+#gameOverTitle {
+    font-size: clamp(24px, 8vw, 64px);
+    margin-bottom: 20px;
+    animation: glow 1s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 20px rgba(0, 255, 136, 0.7); }
+    50% { text-shadow: 0 0 40px rgba(0, 255, 136, 1), 0 0 60px rgba(255, 0, 0, 0.5); }
+}
+
+#gameOverStats {
+    font-size: clamp(14px, 3vw, 28px);
+    margin: 15px 0;
+    line-height: 1.8;
+}
+
+#finalScore {
+    font-size: clamp(18px, 4vw, 36px);
+    color: #ffaa00;
+    margin: 20px 0;
+}
+
+#restartButton,
+#playButton {
+    margin-top: 30px;
+    padding: 15px 40px;
+    font-size: clamp(14px, 2.5vw, 24px);
+    background: linear-gradient(135deg, #00ff88, #00ccff);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+}
+
+#restartButton:hover,
+#playButton:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(0, 255, 136, 0.8);
+}
+
+#restartButton:active,
+#playButton:active {
+    transform: scale(0.95);
+}
+
+#startScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #0a0e27, #1a1f3a, #16213e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+#startContent {
+    text-align: center;
+    color: #00ff88;
+    font-family: 'Courier New', monospace;
+}
+
+#gameTitle {
+    font-size: clamp(28px, 10vw, 72px);
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(0, 255, 136, 0.7), 0 0 40px rgba(0, 200, 255, 0.5);
+    animation: titleGlow 2s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% { text-shadow: 0 0 20px rgba(0, 255, 136, 0.7); }
+    50% { text-shadow: 0 0 40px rgba(0, 255, 136, 1), 0 0 60px rgba(0, 200, 255, 0.7); }
+}
+
+#instructions {
+    font-size: clamp(12px, 2vw, 18px);
+    margin: 20px 0;
+    line-height: 1.8;
+    color: #aaffcc;
+}
